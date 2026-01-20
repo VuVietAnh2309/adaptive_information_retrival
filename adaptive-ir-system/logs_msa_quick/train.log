@@ -1,0 +1,739 @@
+2026-01-19 21:57:38 - INFO     - ================================================================================
+2026-01-19 21:57:38 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 21:57:38 - INFO     - ================================================================================
+2026-01-19 21:57:38 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 21:57:38 - INFO     - Random seed: 42
+2026-01-19 21:57:38 - INFO     - Device: cpu
+2026-01-19 21:57:38 - INFO     - Loading datasets...
+2026-01-19 21:57:38 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 21:57:38 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 21:57:38 - INFO     - Available splits: train, valid, test
+2026-01-19 21:57:38 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 21:57:54 - INFO     - Loaded train split: 271345 queries
+2026-01-19 21:57:54 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 21:57:54 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 21:57:54 - INFO     - Available splits: train, valid, test
+2026-01-19 21:57:54 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 21:57:55 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 21:57:55 - INFO     - Train queries: 100
+2026-01-19 21:57:55 - INFO     - Val queries: 20000
+2026-01-19 21:57:55 - INFO     - Initializing search engine...
+2026-01-19 21:57:55 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 21:57:55 - INFO     - Building BM25 index from corpus...
+2026-01-19 21:57:56 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 21:57:56 - INFO     - BM25 index built with 1850 documents
+2026-01-19 21:57:56 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 21:57:56 - INFO     - Building pipeline...
+2026-01-19 21:57:56 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 21:57:57 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 21:57:57 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 21:57:57 - INFO     - Initialized Candidate Term Miner
+2026-01-19 21:57:57 - INFO     - Initialized RL Agent with 426,755 parameters
+2026-01-19 21:57:57 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 21:57:57 - INFO     - Pipeline initialized successfully
+2026-01-19 21:57:57 - INFO     - Initializing training loop...
+2026-01-19 21:57:57 - INFO     - Initialized RL Training Loop
+2026-01-19 21:57:57 - INFO     - Starting training...
+2026-01-19 21:57:57 - INFO     - Epochs: 5
+2026-01-19 21:57:57 - INFO     - Batch size: 16
+2026-01-19 21:57:57 - INFO     - Episodes per update: 64
+2026-01-19 21:57:57 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 21:57:57 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 21:57:57 - INFO     - Starting training...
+2026-01-19 21:57:57 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 21:57:58 - ERROR    - Training failed: 
+**********************************************************************
+  Resource [93mpunkt_tab[0m not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  [31m>>> import nltk
+  >>> nltk.download('punkt_tab')
+  [0m
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load [93mtokenizers/punkt_tab/english/[0m
+
+  Searched in:
+    - '/Users/vanhkhongpeo/nltk_data'
+    - '/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/nltk_data'
+    - '/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/share/nltk_data'
+    - '/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 434, in train
+    train_metrics = self.train_epoch(epoch)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 355, in train_epoch
+    trajectory, total_reward = self.collect_episode(query, qrels)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 188, in collect_episode
+    result_before = self.pipeline.search(query, top_k=100)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/pipeline/adaptive_pipeline.py", line 325, in search
+    candidates = self.mine_candidates(query)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/pipeline/adaptive_pipeline.py", line 142, in mine_candidates
+    candidates = self.candidate_miner.extract_candidates(query, documents, scores)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/candidate_mining/term_miner.py", line 80, in extract_candidates
+    query_tokens = set(self._tokenize(query))
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/candidate_mining/term_miner.py", line 127, in _tokenize
+    tokens = word_tokenize(text)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/nltk/tokenize/__init__.py", line 142, in word_tokenize
+    sentences = [text] if preserve_line else sent_tokenize(text, language)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/nltk/tokenize/__init__.py", line 119, in sent_tokenize
+    tokenizer = _get_punkt_tokenizer(language)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/nltk/tokenize/__init__.py", line 105, in _get_punkt_tokenizer
+    return PunktTokenizer(language)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/nltk/tokenize/punkt.py", line 1744, in __init__
+    self.load_lang(lang)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/nltk/tokenize/punkt.py", line 1749, in load_lang
+    lang_dir = find(f"tokenizers/punkt_tab/{lang}/")
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/nltk/data.py", line 579, in find
+    raise LookupError(resource_not_found)
+LookupError: 
+**********************************************************************
+  Resource [93mpunkt_tab[0m not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  [31m>>> import nltk
+  >>> nltk.download('punkt_tab')
+  [0m
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load [93mtokenizers/punkt_tab/english/[0m
+
+  Searched in:
+    - '/Users/vanhkhongpeo/nltk_data'
+    - '/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/nltk_data'
+    - '/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/share/nltk_data'
+    - '/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+
+2026-01-19 22:00:12 - INFO     - ================================================================================
+2026-01-19 22:00:12 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:00:12 - INFO     - ================================================================================
+2026-01-19 22:00:12 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:00:12 - INFO     - Random seed: 42
+2026-01-19 22:00:12 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:00:12 - INFO     - Device: cpu
+2026-01-19 22:00:12 - INFO     - Loading datasets...
+2026-01-19 22:00:12 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:00:12 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:00:12 - INFO     - Available splits: train, valid, test
+2026-01-19 22:00:12 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:00:28 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:00:28 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:00:28 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:00:28 - INFO     - Available splits: train, valid, test
+2026-01-19 22:00:28 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:00:29 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:00:29 - INFO     - Train queries: 100
+2026-01-19 22:00:29 - INFO     - Val queries: 20000
+2026-01-19 22:00:29 - INFO     - Initializing search engine...
+2026-01-19 22:00:29 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:00:29 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:00:30 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:00:30 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:00:30 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:00:30 - INFO     - Building pipeline...
+2026-01-19 22:00:30 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:00:31 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:00:31 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:00:31 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:00:31 - INFO     - Initialized RL Agent with 426,755 parameters
+2026-01-19 22:00:31 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:00:31 - INFO     - Pipeline initialized successfully
+2026-01-19 22:00:31 - INFO     - Initializing training loop...
+2026-01-19 22:00:31 - INFO     - Initialized RL Training Loop
+2026-01-19 22:00:31 - INFO     - Starting training...
+2026-01-19 22:00:31 - INFO     - Epochs: 5
+2026-01-19 22:00:31 - INFO     - Batch size: 16
+2026-01-19 22:00:31 - INFO     - Episodes per update: 64
+2026-01-19 22:00:31 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:00:31 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:00:31 - INFO     - Starting training...
+2026-01-19 22:00:31 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:00:32 - ERROR    - Training failed: mat1 and mat2 shapes cannot be multiplied (30x503 and 506x128)
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 434, in train
+    train_metrics = self.train_epoch(epoch)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 355, in train_epoch
+    trajectory, total_reward = self.collect_episode(query, qrels)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 188, in collect_episode
+    result_before = self.pipeline.search(query, top_k=100)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/pipeline/adaptive_pipeline.py", line 332, in search
+    query_variants = self.reformulate_query(query, candidates)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/pipeline/adaptive_pipeline.py", line 198, in reformulate_query
+    action, log_prob, value = self.rl_agent.select_action(
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/rl_agent/agent.py", line 194, in select_action
+    action_logits, value, attn_weights = self.forward(
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/rl_agent/agent.py", line 122, in forward
+    cand_enc = self.candidate_encoder(cand_input)  # [batch, num_cands, hidden]
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/torch/nn/modules/container.py", line 244, in forward
+    input = module(input)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (30x503 and 506x128)
+2026-01-19 22:02:20 - INFO     - ================================================================================
+2026-01-19 22:02:20 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:02:20 - INFO     - ================================================================================
+2026-01-19 22:02:20 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:02:20 - INFO     - Random seed: 42
+2026-01-19 22:02:20 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:02:20 - INFO     - Device: cpu
+2026-01-19 22:02:20 - INFO     - Loading datasets...
+2026-01-19 22:02:20 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:02:20 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:02:20 - INFO     - Available splits: train, valid, test
+2026-01-19 22:02:20 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:02:36 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:02:36 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:02:36 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:02:36 - INFO     - Available splits: train, valid, test
+2026-01-19 22:02:36 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:02:37 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:02:37 - INFO     - Train queries: 100
+2026-01-19 22:02:37 - INFO     - Val queries: 20000
+2026-01-19 22:02:37 - INFO     - Initializing search engine...
+2026-01-19 22:02:37 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:02:37 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:02:38 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:02:38 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:02:38 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:02:38 - INFO     - Building pipeline...
+2026-01-19 22:02:38 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:02:39 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:02:39 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:02:39 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:02:39 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:02:39 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:02:39 - INFO     - Pipeline initialized successfully
+2026-01-19 22:02:39 - INFO     - Initializing training loop...
+2026-01-19 22:02:39 - INFO     - Initialized RL Training Loop
+2026-01-19 22:02:39 - INFO     - Starting training...
+2026-01-19 22:02:39 - INFO     - Epochs: 5
+2026-01-19 22:02:39 - INFO     - Batch size: 16
+2026-01-19 22:02:39 - INFO     - Episodes per update: 64
+2026-01-19 22:02:39 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:02:39 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:02:39 - INFO     - Starting training...
+2026-01-19 22:02:39 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:02:40 - ERROR    - Training failed: 'IRMetricsAggregator' object has no attribute 'compute_single_query'
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 434, in train
+    train_metrics = self.train_epoch(epoch)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 355, in train_epoch
+    trajectory, total_reward = self.collect_episode(query, qrels)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 192, in collect_episode
+    metrics_before = evaluator.compute_single_query(
+AttributeError: 'IRMetricsAggregator' object has no attribute 'compute_single_query'
+2026-01-19 22:04:03 - INFO     - ================================================================================
+2026-01-19 22:04:03 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:04:03 - INFO     - ================================================================================
+2026-01-19 22:04:03 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:04:03 - INFO     - Random seed: 42
+2026-01-19 22:04:03 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:04:03 - INFO     - Device: cpu
+2026-01-19 22:04:03 - INFO     - Loading datasets...
+2026-01-19 22:04:03 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:04:03 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:04:03 - INFO     - Available splits: train, valid, test
+2026-01-19 22:04:03 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:04:18 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:04:18 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:04:18 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:04:18 - INFO     - Available splits: train, valid, test
+2026-01-19 22:04:18 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:04:19 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:04:19 - INFO     - Train queries: 100
+2026-01-19 22:04:19 - INFO     - Val queries: 20000
+2026-01-19 22:04:19 - INFO     - Initializing search engine...
+2026-01-19 22:04:19 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:04:19 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:04:20 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:04:20 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:04:20 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:04:20 - INFO     - Building pipeline...
+2026-01-19 22:04:20 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:04:21 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:04:21 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:04:21 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:04:21 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:04:21 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:04:21 - INFO     - Pipeline initialized successfully
+2026-01-19 22:04:21 - INFO     - Initializing training loop...
+2026-01-19 22:04:21 - INFO     - Initialized RL Training Loop
+2026-01-19 22:04:21 - INFO     - Starting training...
+2026-01-19 22:04:21 - INFO     - Epochs: 5
+2026-01-19 22:04:21 - INFO     - Batch size: 16
+2026-01-19 22:04:21 - INFO     - Episodes per update: 64
+2026-01-19 22:04:21 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:04:21 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:04:21 - INFO     - Starting training...
+2026-01-19 22:04:21 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:04:25 - ERROR    - Training failed: update() got an unexpected keyword argument 'returns'
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 434, in train
+    train_metrics = self.train_epoch(epoch)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 368, in train_epoch
+    loss = self.update_policy()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 309, in update_policy
+    loss = self.rl_trainer.update(
+TypeError: update() got an unexpected keyword argument 'returns'
+2026-01-19 22:05:27 - INFO     - ================================================================================
+2026-01-19 22:05:27 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:05:27 - INFO     - ================================================================================
+2026-01-19 22:05:27 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:05:27 - INFO     - Random seed: 42
+2026-01-19 22:05:27 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:05:27 - INFO     - Device: cpu
+2026-01-19 22:05:27 - INFO     - Loading datasets...
+2026-01-19 22:05:27 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:05:27 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:05:27 - INFO     - Available splits: train, valid, test
+2026-01-19 22:05:27 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:05:43 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:05:43 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:05:43 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:05:43 - INFO     - Available splits: train, valid, test
+2026-01-19 22:05:43 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:05:44 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:05:44 - INFO     - Train queries: 100
+2026-01-19 22:05:44 - INFO     - Val queries: 20000
+2026-01-19 22:05:44 - INFO     - Initializing search engine...
+2026-01-19 22:05:44 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:05:44 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:05:45 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:05:45 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:05:45 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:05:45 - INFO     - Building pipeline...
+2026-01-19 22:05:45 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:05:46 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:05:46 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:05:46 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:05:46 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:05:46 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:05:46 - INFO     - Pipeline initialized successfully
+2026-01-19 22:05:46 - INFO     - Initializing training loop...
+2026-01-19 22:05:46 - INFO     - Initialized RL Training Loop
+2026-01-19 22:05:46 - INFO     - Starting training...
+2026-01-19 22:05:46 - INFO     - Epochs: 5
+2026-01-19 22:05:46 - INFO     - Batch size: 16
+2026-01-19 22:05:46 - INFO     - Episodes per update: 64
+2026-01-19 22:05:46 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:05:46 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:05:46 - INFO     - Starting training...
+2026-01-19 22:05:46 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:05:50 - ERROR    - Training failed: Subtraction, the `-` operator, with a bool tensor is not supported. If you are trying to invert a mask, use the `~` or `logical_not()` operator instead.
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 437, in train
+    train_metrics = self.train_epoch(epoch)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 371, in train_epoch
+    loss = self.update_policy()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 321, in update_policy
+    loss = self.rl_trainer.update(rollout_buffer)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/rl_agent/agent.py", line 322, in update
+    advantages, returns = self.compute_gae(
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/rl_agent/agent.py", line 297, in compute_gae
+    delta = rewards[:, t] + self.gamma * next_value * (1 - dones[:, t]) - values[:, t]
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/torch/_tensor.py", line 39, in wrapped
+    return f(*args, **kwargs)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/torch/_tensor.py", line 1097, in __rsub__
+    return _C._VariableFunctions.rsub(self, other)
+RuntimeError: Subtraction, the `-` operator, with a bool tensor is not supported. If you are trying to invert a mask, use the `~` or `logical_not()` operator instead.
+2026-01-19 22:06:37 - INFO     - ================================================================================
+2026-01-19 22:06:37 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:06:37 - INFO     - ================================================================================
+2026-01-19 22:06:37 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:06:37 - INFO     - Random seed: 42
+2026-01-19 22:06:37 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:06:37 - INFO     - Device: cpu
+2026-01-19 22:06:37 - INFO     - Loading datasets...
+2026-01-19 22:06:37 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:06:37 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:06:37 - INFO     - Available splits: train, valid, test
+2026-01-19 22:06:37 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:06:53 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:06:53 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:06:53 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:06:53 - INFO     - Available splits: train, valid, test
+2026-01-19 22:06:53 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:06:54 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:06:54 - INFO     - Train queries: 100
+2026-01-19 22:06:54 - INFO     - Val queries: 20000
+2026-01-19 22:06:54 - INFO     - Initializing search engine...
+2026-01-19 22:06:54 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:06:54 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:06:55 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:06:55 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:06:55 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:06:55 - INFO     - Building pipeline...
+2026-01-19 22:06:55 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:06:56 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:06:56 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:06:56 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:06:56 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:06:56 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:06:56 - INFO     - Pipeline initialized successfully
+2026-01-19 22:06:56 - INFO     - Initializing training loop...
+2026-01-19 22:06:56 - INFO     - Initialized RL Training Loop
+2026-01-19 22:06:56 - INFO     - Starting training...
+2026-01-19 22:06:56 - INFO     - Epochs: 5
+2026-01-19 22:06:56 - INFO     - Batch size: 16
+2026-01-19 22:06:56 - INFO     - Episodes per update: 64
+2026-01-19 22:06:56 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:06:56 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:06:56 - INFO     - Starting training...
+2026-01-19 22:06:56 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:07:02 - ERROR    - Training failed: unsupported operand type(s) for +: 'dict' and 'dict'
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 437, in train
+    train_metrics = self.train_epoch(epoch)
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 382, in train_epoch
+    'avg_loss': np.mean(epoch_losses) if epoch_losses else 0.0,
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/numpy/_core/fromnumeric.py", line 3596, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/venv/lib/python3.9/site-packages/numpy/_core/_methods.py", line 127, in _mean
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+TypeError: unsupported operand type(s) for +: 'dict' and 'dict'
+2026-01-19 22:07:44 - INFO     - ================================================================================
+2026-01-19 22:07:44 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:07:44 - INFO     - ================================================================================
+2026-01-19 22:07:44 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:07:44 - INFO     - Random seed: 42
+2026-01-19 22:07:44 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:07:44 - INFO     - Device: cpu
+2026-01-19 22:07:44 - INFO     - Loading datasets...
+2026-01-19 22:07:44 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:07:44 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:07:44 - INFO     - Available splits: train, valid, test
+2026-01-19 22:07:44 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:07:59 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:07:59 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:07:59 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:07:59 - INFO     - Available splits: train, valid, test
+2026-01-19 22:07:59 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:08:01 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:08:01 - INFO     - Train queries: 100
+2026-01-19 22:08:01 - INFO     - Val queries: 20000
+2026-01-19 22:08:01 - INFO     - Initializing search engine...
+2026-01-19 22:08:01 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:08:01 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:08:02 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:08:02 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:08:02 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:08:02 - INFO     - Building pipeline...
+2026-01-19 22:08:02 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:08:03 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:08:03 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:08:03 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:08:03 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:08:03 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:08:03 - INFO     - Pipeline initialized successfully
+2026-01-19 22:08:03 - INFO     - Initializing training loop...
+2026-01-19 22:08:03 - INFO     - Initialized RL Training Loop
+2026-01-19 22:08:03 - INFO     - Starting training...
+2026-01-19 22:08:03 - INFO     - Epochs: 5
+2026-01-19 22:08:03 - INFO     - Batch size: 16
+2026-01-19 22:08:03 - INFO     - Episodes per update: 64
+2026-01-19 22:08:03 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:08:03 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:08:03 - INFO     - Starting training...
+2026-01-19 22:08:03 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:08:08 - ERROR    - Training failed: 'avg_loss'
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 449, in train
+    f"Loss: {train_metrics['avg_loss']:.4f}")
+KeyError: 'avg_loss'
+2026-01-19 22:08:40 - INFO     - ================================================================================
+2026-01-19 22:08:40 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:08:40 - INFO     - ================================================================================
+2026-01-19 22:08:40 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:08:40 - INFO     - Random seed: 42
+2026-01-19 22:08:40 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:08:40 - INFO     - Device: cpu
+2026-01-19 22:08:40 - INFO     - Loading datasets...
+2026-01-19 22:08:40 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:08:40 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:08:40 - INFO     - Available splits: train, valid, test
+2026-01-19 22:08:40 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:08:55 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:08:55 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:08:55 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:08:55 - INFO     - Available splits: train, valid, test
+2026-01-19 22:08:55 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:08:56 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:08:56 - INFO     - Train queries: 100
+2026-01-19 22:08:56 - INFO     - Val queries: 20000
+2026-01-19 22:08:56 - INFO     - Initializing search engine...
+2026-01-19 22:08:56 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:08:56 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:08:57 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:08:57 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:08:57 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:08:57 - INFO     - Building pipeline...
+2026-01-19 22:08:57 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:08:58 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:08:58 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:08:58 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:08:58 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:08:58 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:08:58 - INFO     - Pipeline initialized successfully
+2026-01-19 22:08:58 - INFO     - Initializing training loop...
+2026-01-19 22:08:58 - INFO     - Initialized RL Training Loop
+2026-01-19 22:08:58 - INFO     - Starting training...
+2026-01-19 22:08:58 - INFO     - Epochs: 5
+2026-01-19 22:08:58 - INFO     - Batch size: 16
+2026-01-19 22:08:58 - INFO     - Episodes per update: 64
+2026-01-19 22:08:58 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:08:58 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:08:58 - INFO     - Starting training...
+2026-01-19 22:08:58 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:09:04 - INFO     - Epoch 1/5 | Reward: -0.0148 | Policy Loss: -0.0587 | Value Loss: 0.0054
+2026-01-19 22:09:04 - ERROR    - Training failed: 'avg_loss'
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 496, in train
+    self.metrics_history['train_loss'].append(train_metrics['avg_loss'])
+KeyError: 'avg_loss'
+2026-01-19 22:09:44 - INFO     - ================================================================================
+2026-01-19 22:09:44 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:09:44 - INFO     - ================================================================================
+2026-01-19 22:09:44 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:09:44 - INFO     - Random seed: 42
+2026-01-19 22:09:44 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:09:44 - INFO     - Device: cpu
+2026-01-19 22:09:44 - INFO     - Loading datasets...
+2026-01-19 22:09:44 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:09:44 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:09:44 - INFO     - Available splits: train, valid, test
+2026-01-19 22:09:44 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:09:59 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:09:59 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:09:59 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:09:59 - INFO     - Available splits: train, valid, test
+2026-01-19 22:09:59 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:10:00 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:10:00 - INFO     - Train queries: 100
+2026-01-19 22:10:00 - INFO     - Val queries: 20000
+2026-01-19 22:10:00 - INFO     - Initializing search engine...
+2026-01-19 22:10:00 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:10:00 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:10:01 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:10:01 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:10:01 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:10:01 - INFO     - Building pipeline...
+2026-01-19 22:10:01 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:10:02 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:10:02 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:10:02 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:10:02 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:10:02 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:10:02 - INFO     - Pipeline initialized successfully
+2026-01-19 22:10:02 - INFO     - Initializing training loop...
+2026-01-19 22:10:02 - INFO     - Initialized RL Training Loop
+2026-01-19 22:10:02 - INFO     - Starting training...
+2026-01-19 22:10:02 - INFO     - Epochs: 5
+2026-01-19 22:10:02 - INFO     - Batch size: 16
+2026-01-19 22:10:02 - INFO     - Episodes per update: 64
+2026-01-19 22:10:02 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:10:02 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:10:02 - INFO     - Starting training...
+2026-01-19 22:10:02 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:10:08 - INFO     - Epoch 1/5 | Reward: -0.0120 | Policy Loss: -0.0570 | Value Loss: 0.0056
+2026-01-19 22:10:14 - INFO     - Epoch 2/5 | Reward: -0.0123 | Policy Loss: -0.0586 | Value Loss: 0.0027
+2026-01-19 22:10:14 - ERROR    - Training failed: 'IRMetricsAggregator' object has no attribute 'update'
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 459, in train
+    val_metrics = self.evaluate(self.val_dataset, 'val')
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 425, in evaluate
+    evaluator.update(qrel, doc_ids, query_id)
+AttributeError: 'IRMetricsAggregator' object has no attribute 'update'
+2026-01-19 22:11:00 - INFO     - ================================================================================
+2026-01-19 22:11:00 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:11:00 - INFO     - ================================================================================
+2026-01-19 22:11:00 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:11:00 - INFO     - Random seed: 42
+2026-01-19 22:11:00 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:11:00 - INFO     - Device: cpu
+2026-01-19 22:11:00 - INFO     - Loading datasets...
+2026-01-19 22:11:00 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:11:00 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:11:00 - INFO     - Available splits: train, valid, test
+2026-01-19 22:11:00 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:11:16 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:11:16 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:11:16 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:11:16 - INFO     - Available splits: train, valid, test
+2026-01-19 22:11:16 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:11:17 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:11:17 - INFO     - Train queries: 100
+2026-01-19 22:11:17 - INFO     - Val queries: 20000
+2026-01-19 22:11:17 - INFO     - Initializing search engine...
+2026-01-19 22:11:17 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:11:17 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:11:18 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:11:18 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:11:18 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:11:18 - INFO     - Building pipeline...
+2026-01-19 22:11:18 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:11:19 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:11:19 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:11:19 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:11:19 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:11:19 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:11:19 - INFO     - Pipeline initialized successfully
+2026-01-19 22:11:19 - INFO     - Initializing training loop...
+2026-01-19 22:11:19 - INFO     - Initialized RL Training Loop
+2026-01-19 22:11:19 - INFO     - Starting training...
+2026-01-19 22:11:19 - INFO     - Epochs: 5
+2026-01-19 22:11:19 - INFO     - Batch size: 16
+2026-01-19 22:11:19 - INFO     - Episodes per update: 64
+2026-01-19 22:11:19 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:11:19 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:11:19 - INFO     - Starting training...
+2026-01-19 22:11:19 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:11:25 - INFO     - Epoch 1/5 | Reward: -0.0102 | Policy Loss: -0.0671 | Value Loss: 0.0048
+2026-01-19 22:11:31 - INFO     - Epoch 2/5 | Reward: -0.0140 | Policy Loss: -0.0282 | Value Loss: 0.0017
+2026-01-19 22:14:55 - ERROR    - Training failed: 'mrr@10'
+Traceback (most recent call last):
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/train_quick_test.py", line 258, in main
+    training_loop.train()
+  File "/Users/vanhkhongpeo/Documents/Github/Adaptive_information_retrival/adaptive-information-retrieval/adaptive-ir-system/src/training/train_rl.py", line 471, in train
+    f"MRR@10: {val_metrics['mrr@10']:.4f}")
+KeyError: 'mrr@10'
+2026-01-19 22:15:51 - INFO     - ================================================================================
+2026-01-19 22:15:51 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:15:51 - INFO     - ================================================================================
+2026-01-19 22:15:51 - INFO     - ⚠️  SUBSET MODE: Training with 100 queries only
+2026-01-19 22:15:51 - INFO     - Random seed: 42
+2026-01-19 22:15:51 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:15:51 - INFO     - Device: cpu
+2026-01-19 22:15:51 - INFO     - Loading datasets...
+2026-01-19 22:15:51 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:15:51 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:15:51 - INFO     - Available splits: train, valid, test
+2026-01-19 22:15:51 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:16:07 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:16:07 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:16:07 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:16:07 - INFO     - Available splits: train, valid, test
+2026-01-19 22:16:07 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:16:08 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:16:08 - INFO     - Train queries: 100
+2026-01-19 22:16:08 - INFO     - Val queries: 20000
+2026-01-19 22:16:08 - INFO     - Initializing search engine...
+2026-01-19 22:16:08 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:16:08 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:16:09 - INFO     - Indexing 1850 relevant documents...
+2026-01-19 22:16:09 - INFO     - BM25 index built with 1850 documents
+2026-01-19 22:16:09 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:16:09 - INFO     - Building pipeline...
+2026-01-19 22:16:09 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:16:10 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:16:10 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:16:10 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:16:10 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:16:10 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:16:10 - INFO     - Pipeline initialized successfully
+2026-01-19 22:16:10 - INFO     - Initializing training loop...
+2026-01-19 22:16:10 - INFO     - Initialized RL Training Loop
+2026-01-19 22:16:10 - INFO     - Starting training...
+2026-01-19 22:16:10 - INFO     - Epochs: 5
+2026-01-19 22:16:10 - INFO     - Batch size: 16
+2026-01-19 22:16:10 - INFO     - Episodes per update: 64
+2026-01-19 22:16:10 - INFO     - ⚠️  Training queries: 100 (subset)
+2026-01-19 22:16:10 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:16:10 - INFO     - Starting training...
+2026-01-19 22:16:10 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:16:16 - INFO     - Epoch 1/5 | Reward: -0.0412 | Policy Loss: -0.0720 | Value Loss: 0.0059
+2026-01-19 22:16:22 - INFO     - Epoch 2/5 | Reward: -0.0251 | Policy Loss: -0.0099 | Value Loss: 0.0031
+2026-01-19 22:19:19 - INFO     - Validation | Recall@100: 0.0071 | MRR: 0.0257
+2026-01-19 22:19:19 - INFO     - Saved best model with MRR: 0.0257
+2026-01-19 22:19:25 - INFO     - Epoch 3/5 | Reward: -0.0415 | Policy Loss: 0.0025 | Value Loss: 0.0060
+2026-01-19 22:19:30 - INFO     - Epoch 4/5 | Reward: -0.0204 | Policy Loss: 0.0092 | Value Loss: 0.0065
+2026-01-19 22:22:29 - INFO     - Validation | Recall@100: 0.0070 | MRR: 0.0262
+2026-01-19 22:22:29 - INFO     - Saved best model with MRR: 0.0262
+2026-01-19 22:22:35 - INFO     - Epoch 5/5 | Reward: -0.0232 | Policy Loss: 0.0031 | Value Loss: 0.0063
+2026-01-19 22:22:35 - INFO     - Training completed!
+2026-01-19 22:22:35 - INFO     - ================================================================================
+2026-01-19 22:22:35 - INFO     - Training completed!
+2026-01-19 22:22:35 - INFO     - ================================================================================
+2026-01-19 22:23:33 - INFO     - ================================================================================
+2026-01-19 22:23:33 - INFO     - Adaptive IR System - QUICK TEST Training
+2026-01-19 22:23:33 - INFO     - ================================================================================
+2026-01-19 22:23:33 - INFO     - ⚠️  SUBSET MODE: Training with 1,000 queries only
+2026-01-19 22:23:33 - INFO     - Random seed: 42
+2026-01-19 22:23:33 - WARNING  - CUDA not available, using CPU
+2026-01-19 22:23:33 - INFO     - Device: cpu
+2026-01-19 22:23:33 - INFO     - Loading datasets...
+2026-01-19 22:23:33 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:23:33 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:23:33 - INFO     - Available splits: train, valid, test
+2026-01-19 22:23:33 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:23:48 - INFO     - Loaded train split: 271345 queries
+2026-01-19 22:23:48 - INFO     - Loading legacy dataset: msa_dataset.hdf5
+2026-01-19 22:23:48 - INFO     - Loaded dataset: msa_dataset.hdf5
+2026-01-19 22:23:48 - INFO     - Available splits: train, valid, test
+2026-01-19 22:23:48 - INFO     - Loaded corpus: msa_corpus.hdf5 (480,722 documents)
+2026-01-19 22:23:49 - INFO     - Loaded valid split: 20000 queries
+2026-01-19 22:23:49 - INFO     - Train queries: 1000
+2026-01-19 22:23:49 - INFO     - Val queries: 20000
+2026-01-19 22:23:49 - INFO     - Initializing search engine...
+2026-01-19 22:23:49 - INFO     - Using SimpleBM25Searcher for msa dataset
+2026-01-19 22:23:49 - INFO     - Building BM25 index from corpus...
+2026-01-19 22:23:50 - INFO     - Indexing 16302 relevant documents...
+2026-01-19 22:23:50 - INFO     - BM25 index built with 16302 documents
+2026-01-19 22:23:50 - INFO     - Search engine: SimpleBM25 (legacy dataset)
+2026-01-19 22:23:50 - INFO     - Building pipeline...
+2026-01-19 22:23:50 - INFO     - Loading embeddings from D_cbow_pdw_8B.pkl...
+2026-01-19 22:23:51 - INFO     - Loaded 374,557 words, dim=500
+2026-01-19 22:23:51 - INFO     - Loaded legacy Word2Vec embeddings from ../Query Reformulator/D_cbow_pdw_8B.pkl
+2026-01-19 22:23:51 - INFO     - Initialized Candidate Term Miner
+2026-01-19 22:23:51 - INFO     - Initialized RL Agent with 426,371 parameters
+2026-01-19 22:23:51 - INFO     - Initialized RRF Fusion (k=60)
+2026-01-19 22:23:51 - INFO     - Pipeline initialized successfully
+2026-01-19 22:23:51 - INFO     - Initializing training loop...
+2026-01-19 22:23:51 - INFO     - Initialized RL Training Loop
+2026-01-19 22:23:51 - INFO     - Starting training...
+2026-01-19 22:23:51 - INFO     - Epochs: 5
+2026-01-19 22:23:51 - INFO     - Batch size: 16
+2026-01-19 22:23:51 - INFO     - Episodes per update: 64
+2026-01-19 22:23:51 - INFO     - ⚠️  Training queries: 1,000 (subset)
+2026-01-19 22:23:51 - INFO     - --------------------------------------------------------------------------------
+2026-01-19 22:23:51 - INFO     - Starting training...
+2026-01-19 22:23:51 - INFO     - Computing baseline metrics (no RL)...
+2026-01-19 22:25:30 - INFO     - 
+Training interrupted by user
+2026-01-19 22:25:30 - INFO     - ================================================================================
+2026-01-19 22:25:30 - INFO     - Training completed!
+2026-01-19 22:25:30 - INFO     - ================================================================================

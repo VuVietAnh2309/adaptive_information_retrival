@@ -1,0 +1,18 @@
+#Data ignore
+/data
+
+#Checkpoints ignore
+adaptive-information-retrieval/checkpoints/
+adaptive-information-retrieval/adaptive-ir-system/venv
+
+adaptive-ir-system/venv/
+**/venv/
+*.so
+*.dylib
+*.jar
+
+adaptive-ir-system/venv/
+**/venv/
+*.dylib
+*.so
+*.jar
